@@ -1,90 +1,187 @@
-Pinbin WordPress theme is a fully responsive theme that looks great on any devices including iPad, iPhone or any other mobile device. This theme is inspired by Pinterest grid system that puts images first. Pinbin is a perfect fit for photographers, web designers and anyone who likes to show off their photos, mockups, infographics and any other images.  Some other great features are sticky (fixed) navigation, responsive layout, simplicity and minimalism. 
-For support, please post in the forums at http://wordpress.org or http://colorawesomeness.com/themes/pinbin/
+=== Pinbin ===
 
+Contributors: colorlib
+Tags: blog, photography, portfolio, grid-layout, one-column, custom-logo, custom-menu, custom-background, featured-images, block-patterns, block-styles, translation-ready, threaded-comments, wide-blocks, editor-style, full-width-template, rtl-language-support
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 2.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-== Installation ==
-Manual installation:
+An images-first grid theme for photographers, designers and anyone with a visual archive.
 
-1. Upload the `pinbin` folder to the `/wp-content/themes/` directory
+== Description ==
 
-Activiation and Use
+Pinbin puts a fluid masonry grid on your front page, with a translucent category
+ribbon riding the bottom edge of each image. It is built for photoblogs,
+portfolios, mockup galleries and anywhere the pictures should lead.
 
-1. Activate the Theme through the 'Themes' menu in WordPress
-2. See Appearance -> Pinbin Options to change theme specific options
+Version 2.0 is a ground-up rebuild that keeps the original layout language and
+replaces everything underneath it.
 
-== Custom Logo ==
-This theme supports custom logo for the header part. 
-You can change or remove it from Appearance -> Pinbin Options.
+* A CSS-native masonry grid. No jQuery, no Masonry, no imagesLoaded.
+* Full block editor support via theme.json, with matching editor styles.
+* Automatic dark mode, or a scheme you pick in the Customizer.
+* An accessible navigation with a real menu panel on touch devices.
+* Fluid typography that scales with the viewport.
+* Threaded comments with avatars and working reply links.
 
-== Default image ==
-Default image from theme screenshot you can find at /pinbin/images/
+== Upgrading from 1.x ==
 
-== License ==
-Unless otherwise specified, all the theme files, scripts and images
-are licensed under GNU General Public License version 2, see http://www.gnu.org/licenses/gpl-2.0.html.
-The exceptions to this license are as follows:
-- The script jQuery Masonry plugin (jquery.masonry.min.js) is licensed under MIT
-- Default image (/pinbin/images/default.jpg) is the theme's designer personal creations and distributed under the terms of the Creative Commons CC0 1.0 Universal Public Domain Dedication (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+Pinbin 2.0 upgrades in place. Your posts, pages, menus and widgets carry over.
 
-== Theme Notes ==
-About the theme in the following link.
-http://colorawesomeness.com/themes/pinbin/
+Two things move automatically the first time you load the dashboard after
+updating:
 
-You can drop your queries in our contact form in the following link.
-http://colorawesomeness.com/themes/contact-us/
+1. Your logo moves from the old "Pinbin Options" screen to the WordPress custom
+   logo feature. You will find it under Appearance -> Customize -> Site Identity.
+2. Appearance -> Pinbin Options is gone. Everything it held now lives in the
+   Customizer, and the old URL redirects there.
 
-== Additional Notes ==
-The theme is released for free under the terms of the GNU General Public License version 2
-and some parts under their respective licenses.
-In general words, feel free and encouraged to use, modify and redistribute this theme however you like.
-You may remove any copyright references (unless required by third party components) and crediting is not necessary.
-The theme is offered free of charge. If someone asked money for it, someone just tricked you.
+The wood background is no longer the default. If you had explicitly selected it
+the file still ships with the theme and keeps rendering; if you were using the
+default, your site now uses a light neutral background. You can set any
+background you like under Appearance -> Customize -> Background Image.
 
-== Supported Browser ==
-Mozilla Firefox, Google Chrome, Safari, IE 10,9,8,7
+If you had customised the 1.x stylesheet directly, note that class names have
+changed. The main stylesheet now lives at assets/css/main.css.
 
-== Version history ==
-1.4.7 - Improved alignment for images
-		Improved Firefox support
-		Some other minor CSS tweaks
+== Frequently Asked Questions ==
 
-1.4.6 - Fixed issues with functions.js file.
+= Where did the theme options page go? =
 
-1.4.5 -	Fixed post overlapping issues for mobile devices.
+Into the Customizer, under "Pinbin Options". You can set the colour scheme,
+the maximum number of grid columns, whether cards show excerpts, whether the
+category ribbon appears, and the footer credit.
 
-1.4.4 -	Updated copyright/license information 
+= How do I change the number of columns? =
 
-1.4.3 -	Updated copyright/license information 
+Appearance -> Customize -> Pinbin Options -> Maximum grid columns. The grid is
+fluid, so this sets the ceiling on wide screens; narrower screens step down
+automatically.
 
-1.4.2 -	Added license information for the default image
-		Navigation now wrapped within div.
-		Improved page navigation. Now wrapped with "nav".
-		Updated screenshot 
+= Why do my posts read down the columns instead of across the rows? =
 
-1.4.1 -	Added default image
-		Updated screenshot
+The grid uses CSS multi-column layout, which fills one column before starting
+the next. Browsers that support native CSS grid masonry get row-major order
+automatically, without a fallback penalty for the rest.
 
-1.4 - 	Major CSS overhaul to reduce its size.
-		Improved responsiveness on mobile devices (search page and post page).
-		Improved lists styles
-		Updated comments section
+= Do I need a featured image on every post? =
 
-1.3 - 	Minor CSS improvements
-		Updated functions.php file with "wp_title()".
-		Front-end scripts are now securely added using "if ( ! is_admin() )"
-		Theme settings page now uses "submit_button()"
-		Theme settings scripts are now limited to one page
+No. Posts without one render as a text card, which mixes into the grid fine.
 
-1.2 - 	Completely rewritten functions.php. Theme now uses default WP scripts.
-		Improved cross-browser compatibility
-		Several other bug fixes and improvements.
-		Improved support for mobile devices with smaller screens
-		Translation ready
+== Copyright ==
 
-1.1 - 	Several bug fixes and design improvements. 
-		Improved mobile menu and overall support for mobile devices. 
-		New search page now displaying search term and featured images.
-		Updated header and header navigation.
-		Logo uploader now uses WordPress built-in media manager.
+Pinbin WordPress Theme, (C) 2013-2026 Colorlib
+Pinbin is distributed under the terms of the GNU GPL v2 or later.
 
-1.0 – Hello world!
+This theme bundles no third-party code. Fonts are the visitor's own system
+fonts; no webfont is loaded and no external request is made.
+
+images/wood.png is retained from version 1.x for backwards compatibility and is
+licensed under the GNU GPL v2 or later.
+
+= Screenshot =
+
+screenshot.png is a composite of the theme rendering sixteen photographs, all of
+which are Creative Commons Zero (CC0) public domain images from PxHere
+(https://pxhere.com/). None of them ship inside the theme; they appear only in
+the screenshot.
+
+Sources for the images used:
+		https://pxhere.com/en/photo/1027091
+		https://pxhere.com/en/photo/1033
+		https://pxhere.com/en/photo/1037983
+		https://pxhere.com/en/photo/1033649
+		https://pxhere.com/en/photo/103066
+		https://pxhere.com/en/photo/1162464
+		https://pxhere.com/en/photo/104127
+		https://pxhere.com/en/photo/1054643
+		https://pxhere.com/en/photo/1067079
+		https://pxhere.com/en/photo/1071666
+		https://pxhere.com/en/photo/1092316
+		https://pxhere.com/en/photo/1162194
+		https://pxhere.com/en/photo/1038105
+		https://pxhere.com/en/photo/1062793
+		https://pxhere.com/en/photo/105304
+		https://pxhere.com/en/photo/1028432
+
+== Changelog ==
+
+= 2.0.0 =
+
+A complete rebuild. The grid, the category ribbon and the arrow affordance are
+kept; everything else is new.
+
+Removed
+* jQuery, Masonry and imagesLoaded. The grid is now pure CSS.
+* The `<select>`-based mobile menu.
+* The bespoke Thickbox logo uploader and the Pinbin Options admin page.
+* A direct `SELECT ... FROM wp_posts` query that assumed the `wp_` table prefix.
+* `wp_title()` and the manual title filter.
+
+Fixed
+* Focus outlines were suppressed globally, making keyboard navigation invisible.
+* `maximum-scale=1` blocked pinch-zoom.
+* Comment avatars and reply links were hidden with `display: none`, which broke
+  threading entirely.
+* Masonry was being passed v2 options that current versions ignore.
+* The stylesheet referenced images/hr.jpg, which was never shipped.
+* The logo markup nested a duplicate `#logo` ID.
+* The logo URL was echoed unescaped.
+
+Added
+* theme.json with a full design token set, and matching editor styles.
+* Automatic and selectable dark mode.
+* Block patterns, and three registered block styles.
+* Custom logo, HTML5 markup, wide and full alignment, responsive embeds.
+* A social menu location, a proper 404 template and an image attachment template.
+* Fluid type and spacing scales.
+* Right-to-left support via CSS logical properties, with no separate rtl.css.
+* Reduced-motion and print styles.
+
+Also fixed during testing
+* Untitled posts produced links and headings with no accessible name.
+* Posts whose author had been deleted rendered an empty author link.
+* The category ribbon on a post with no featured image escaped its container
+  and floated over the page.
+* Hidden submenus extended the document's scroll width, putting a horizontal
+  scrollbar on every page.
+* Colour presets from theme.json kept their light values in dark mode, so any
+  block using a palette colour failed contrast.
+* Footer block widgets rendered their headings at full h2 size.
+* The sticky-post ring was cut off wherever the featured image met the card edge.
+* Horizontally scrolling code blocks could not be reached by keyboard.
+* The menu toggle icon inherited a white fill on hover, on a light bar.
+
+= 1.4.7 =
+* Improved alignment for images, Firefox support, minor CSS tweaks.
+
+= 1.4.6 =
+* Fixed issues with the functions.js file.
+
+= 1.4.5 =
+* Fixed post overlapping issues for mobile devices.
+
+= 1.4.4 =
+* Updated copyright and license information.
+
+= 1.4.2 =
+* Added license information for the default image, wrapped navigation, improved
+  page navigation, updated screenshot.
+
+= 1.4 =
+* Major CSS overhaul, improved responsiveness, updated comments section.
+
+= 1.3 =
+* Minor CSS improvements, wp_title(), scripts guarded with is_admin().
+
+= 1.2 =
+* Rewritten functions.php, theme now uses default WP scripts, translation ready.
+
+= 1.1 =
+* Bug fixes, improved mobile menu, new search page, logo uploader.
+
+= 1.0 =
+* Hello world!

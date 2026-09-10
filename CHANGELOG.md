@@ -1,0 +1,95 @@
+# Changelog
+
+All notable changes to the Pinbin WordPress theme.
+
+## 2.0.0
+
+A ground-up rebuild. The masonry grid, the category ribbon and the arrow
+affordance are kept; everything underneath them is new.
+
+### Removed
+
+- jQuery, Masonry and imagesLoaded. The grid is now pure CSS.
+- The `<select>`-based mobile menu.
+- The bespoke Thickbox logo uploader and the `Appearance -> Pinbin Options` page.
+- A direct `SELECT ... FROM wp_posts` query that assumed the `wp_` table prefix.
+- `wp_title()` and the manual title filter.
+- `attachment.php`, replaced by a purpose-built `image.php`.
+
+### Fixed
+
+- Focus outlines were suppressed globally (`a:focus { outline-style: none }`),
+  making keyboard navigation invisible.
+- `maximum-scale=1` in the viewport meta blocked pinch-zoom.
+- Comment avatars and reply links were hidden with `display: none`, which broke
+  threading entirely.
+- Masonry was being passed v2 options (`isAnimated`, `animationOptions`) that
+  current versions ignore.
+- The stylesheet referenced `images/hr.jpg`, which was never shipped.
+- The logo markup nested a duplicate `#logo` ID.
+- The logo URL was echoed unescaped.
+
+### Added
+
+- `theme.json` with a full design token set, plus matching editor styles.
+- Automatic dark mode, overridable from the Customizer.
+- Block patterns and three registered block styles.
+- Custom logo, HTML5 markup, wide/full alignment, responsive embeds.
+- A social menu location and a proper 404 template.
+- Fluid type and spacing scales.
+- RTL support via CSS logical properties (no separate `rtl.css`).
+- Reduced-motion and print styles.
+
+### Fixed during testing
+
+Found by sweeping the WordPress Theme Unit Test data across every template:
+
+- Untitled posts produced links and headings with no accessible name.
+- Posts whose author had been deleted rendered an empty author link.
+- The category ribbon on a post with no featured image escaped its container and
+  floated over the page, because it was absolutely positioned with no positioned
+  ancestor.
+- Hidden submenus extended the document's scroll width, putting a horizontal
+  scrollbar on every page (most visible in RTL).
+- `theme.json` colour presets are static hex, so any block using a palette
+  colour kept its light value in dark mode and failed contrast.
+- Footer block widgets render their own `<h2>` rather than using
+  `before_title`, so `.widget-title` never matched and headings came out at full
+  size.
+- The sticky-post ring was cut off wherever the featured image met the card edge.
+- Horizontally scrolling `<pre>` blocks were not keyboard reachable.
+- The menu toggle icon inherited `color: #fff` from the generic `button:hover`
+  rule, rendering white on a light bar.
+- `--pinbin-muted` failed WCAG AA (3.78:1) against the canvas.
+
+### Verification
+
+- Theme Check: 0 required, 0 warnings.
+- axe-core (WCAG 2.1 AA): 0 violations across 24 templates in light and dark
+  (48 page renders).
+- No horizontal overflow across 4 templates at 14 viewport widths, LTR and RTL.
+- Zero PHP notices, warnings or deprecations with `WP_DEBUG` on.
+- Migration from 1.x verified across 8 scenarios, including scheme mismatch and
+  idempotency.
+- Keyboard: skip link reaches first, every focus stop has a visible indicator,
+  the decorative card media link is not a tab stop.
+- PHP lint clean, `node --check` clean, `theme.json` valid, `pinbin.pot`
+  validates under `msgfmt`.
+
+### Screenshot and demo
+
+`screenshot.png` is 1200x900 and 324 KB, under Theme Check's 500 KB ceiling.
+
+It shows the theme rendering sixteen CC0 public-domain photographs from PxHere.
+Each source is listed individually in `readme.txt`. None of them ship inside the
+theme -- the theme carries no photography at all, only `images/wood.png`, kept
+from 1.x for backwards compatibility.
+
+The demo dataset that produced it (posts, categories, menu, footer widgets, and
+a teardown script that reverses all of it) lives outside the theme, in
+`../pinbin-demo/`. It is kept outside deliberately: Theme Check scans every PHP
+file inside a theme, and those scripts use `$wpdb` directly.
+
+## 1.4.7 and earlier
+
+See `readme.txt` for the 1.x history.
