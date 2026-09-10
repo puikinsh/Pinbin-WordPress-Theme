@@ -1,48 +1,59 @@
-<!DOCTYPE html>
-<html <?php language_attributes();?>>
-<head>  
-  	<meta charset="<?php bloginfo('charset'); ?>" />
-    <link rel="pingback" href="<?php bloginfo('pingback_url'); ?>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title><?php wp_title('&#124;', true, 'right'); ?></title>
+<?php
+/**
+ * The header.
+ *
+ * @package Pinbin
+ */
 
-<link rel="profile" href="http://gmpg.org/xfn/11" />
-<link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>" />
-    
-    <?php wp_head(); ?>
+defined( 'ABSPATH' ) || exit;
+?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<?php wp_head(); ?>
 </head>
 
-  <body <?php body_class(); ?>>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
 
- 	<!-- logo and navigation -->
+<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'pinbin' ); ?></a>
 
- <nav id="site-navigation" class="main-nav" role="navigation">
-    <div id="main-nav-wrapper"> 
-                <div id="logo">
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>"  title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home">
-              
-                    <?php $pinbin_options = get_option('theme_pinbin_options'); ?>
+<div id="page" class="site">
 
-                <?php if ( $pinbin_options['logo'] != '' ): ?>
-                  <div id="logo">
-                      <?php if(is_ssl() ){
-                            $pinbin_options['logo'] = preg_replace("/^http:/i", "https:", $pinbin_options['logo']);
-                        }                   
-                        ?>
-                    <img src="<?php echo $pinbin_options['logo']; ?>" />
-                  </div>
-                <?php  endif; ?>
-              </a>
-              
-         </div>  
-          <?php if ( has_nav_menu( 'main_nav' ) ) { ?>
-          <?php wp_nav_menu( array( 'theme_location' => 'main_nav' ) ); ?>
-          <?php } else { ?>
-          <ul><?php wp_list_pages("depth=3&title_li=");  ?></ul>
-          <?php } ?> 
+	<header id="masthead" class="site-header">
+		<div class="site-header__inner">
 
-    </div>
-  </nav>  
-<div class="clear"></div>
-<div id="wrap">
-  <div id="header"></div>
+			<?php pinbin_site_branding(); ?>
+
+			<?php if ( has_nav_menu( 'main_nav' ) ) : ?>
+				<button
+					class="nav-toggle"
+					id="nav-toggle"
+					aria-expanded="false"
+					aria-controls="primary-menu"
+				>
+					<span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'pinbin' ); ?></span>
+				</button>
+
+				<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary', 'pinbin' ); ?>">
+					<?php
+					wp_nav_menu(
+						array(
+							'theme_location' => 'main_nav',
+							'menu_id'        => 'primary-menu',
+							'container'      => false,
+							'depth'          => 3,
+						)
+					);
+					?>
+				</nav>
+			<?php endif; ?>
+
+		</div>
+	</header>
+
+	<div id="content" class="site-content">

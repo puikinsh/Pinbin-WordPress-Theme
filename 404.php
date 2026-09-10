@@ -1,31 +1,34 @@
 <?php
 /**
- * Error page displayed when no results are found
+ * 404 template.
+ *
+ * @package Pinbin
  */
 
+defined( 'ABSPATH' ) || exit;
+
+get_header();
 ?>
 
-<?php get_header(); ?>
+<main class="site-main site-main--single">
 
-   		<div class="type-page">
-                                
-       			<div class="pinbin-copy">
-                
-					<h1><?php _e( '404: Page or File Not Found', 'pinbin') ?></h1>
-			
-						<p><?php _e( 'Oops! It seems you stumbled on something that does not exist or was moved', 'pinbin') ?></p>
-					
-					<h2><?php _e( 'Need help?', 'pinbin') ?></h2>
+	<section class="pinbin-panel error-404 not-found">
 
-					<p><?php _e( 'You might try the following:', 'pinbin') ?></p>
-					<ul> 
-						<li><?php _e( 'Check spelling', 'pinbin') ?></li>
-						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>/"><?php _e( 'Return to  home page', 'pinbin') ?></a></li> 
-						<li><?php _e( 'Click ', 'pinbin') ?> <a href="javascript:history.back()"><?php _e( 'Return button', 'pinbin') ?></a></li>
-					</ul>
-		      
-         		</div>
-                              
-       </div>
-              
-<?php get_footer(); ?>
+		<h1 class="page-title"><?php esc_html_e( 'That page has gone missing', 'pinbin' ); ?></h1>
+
+		<p><?php esc_html_e( 'The link may be broken, or the page may have moved. Try a search instead.', 'pinbin' ); ?></p>
+
+		<?php get_search_form(); ?>
+
+		<p class="error-404__home">
+			<a class="pinbin-button" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<?php esc_html_e( 'Back to home', 'pinbin' ); ?>
+			</a>
+		</p>
+
+	</section>
+
+</main>
+
+<?php
+get_footer();

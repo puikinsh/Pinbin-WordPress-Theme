@@ -1,26 +1,44 @@
 <?php
 /**
- * The template for displaying the footer.
+ * The footer.
+ *
+ * @package Pinbin
  */
 
+defined( 'ABSPATH' ) || exit;
 ?>
+	</div><!-- #content -->
 
-<?php if ( is_active_sidebar( 'pinbin_footer')) { ?>     
-   <div id="footer-area">
-			<?php dynamic_sidebar( 'pinbin_footer' ); ?>
-        </div><!-- // footer area with widgets -->   
-<?php }  ?>           
-<footer class="site-footer">
-	 <div id="copyright">
-	 	<?php _e( 'Pinbin Theme by', 'pinbin' ); ?> <a href="<?php echo esc_url( 'http://colorawesomeness.com/themes/' ); ?>" title="Color Awesomeness" target="_blank"><?php _e( 'Color Awesomeness', 'pinbin' ); ?></a> | 
-		<?php _e( 'Copyright', 'pinbin' ) ?> <?php echo date('Y'); ?> <?php bloginfo( 'name' ); ?> |
-		<?php _e( 'Powered by' , 'pinbin' ); ?> <a href="http://www.wordpress.org" target="_blank" title="<?php _e( 'Powered by WordPress' , 'pinbin' ); ?>">WordPress</a>
-	 </div><!-- // copyright -->   
-</footer>     
-</div><!-- // close wrap div -->   
+	<footer id="colophon" class="site-footer">
+
+		<?php if ( is_active_sidebar( 'pinbin_footer' ) ) : ?>
+			<div class="footer-widgets">
+				<?php dynamic_sidebar( 'pinbin_footer' ); ?>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( has_nav_menu( 'social' ) ) : ?>
+			<nav class="social-navigation" aria-label="<?php esc_attr_e( 'Social links', 'pinbin' ); ?>">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'social',
+						'container'      => false,
+						'depth'          => 1,
+					)
+				);
+				?>
+			</nav>
+		<?php endif; ?>
+
+		<div class="site-footer__bottom">
+			<?php pinbin_footer_credit(); ?>
+		</div>
+
+	</footer>
+
+</div><!-- #page -->
 
 <?php wp_footer(); ?>
-	
 </body>
 </html>
-
