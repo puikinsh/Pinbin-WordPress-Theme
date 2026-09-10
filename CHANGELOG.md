@@ -76,6 +76,26 @@ Found by sweeping the WordPress Theme Unit Test data across every template:
 - PHP lint clean, `node --check` clean, `theme.json` valid, `pinbin.pot`
   validates under `msgfmt`.
 
+### Directory compliance
+
+Checked against the WordPress.org theme tag list and review requirements:
+
+- Every tag now backs a real feature. `full-width-template` was a false claim,
+  so the theme gained a Full Width page template rather than losing the tag --
+  the same class of mistake `rtl-language-support` was before RTL was built.
+- Added `footer-widgets`, `sticky-post` and `theme-options`, all of which the
+  theme already supported but did not claim. Subject tags stay at the maximum
+  of three.
+- `Requires at least` corrected from 6.5 to 6.6. theme.json version 3 and
+  `typography.defaultFontSizes` both need 6.6; on 6.5 the tokens would not load.
+- `License URI` switched to https, in style.css and readme.txt.
+- The one `$_GET` read is now unslashed and passed through `sanitize_key()`.
+- Added the full GPL-2.0 text as `LICENSE`.
+- Verified: every function, define and global is prefixed; no plugin-territory
+  code (no post types, taxonomies, shortcodes, analytics or mail); no PHP 8-only
+  syntax against the declared `Requires PHP: 7.4`; version strings agree across
+  style.css, readme.txt, `PINBIN_VERSION`, the POT and this changelog.
+
 ### Screenshot and demo
 
 `screenshot.png` is 1200x900 and 324 KB, under Theme Check's 500 KB ceiling.

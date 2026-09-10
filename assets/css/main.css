@@ -394,6 +394,27 @@ textarea {
 	margin: 0 auto;
 }
 
+/* Full Width page template: no reading-width cap, and the body text still
+   keeps a comfortable measure while wide and full blocks use the viewport. */
+.site-main--full {
+	max-width: none;
+}
+
+.pinbin-single--full .pinbin-single__body > .entry-content > *:not(.alignwide):not(.alignfull):not(.wp-block-gallery):not(.wp-block-columns) {
+	max-width: 44rem;
+	margin-inline: auto;
+}
+
+.pinbin-single--full .entry-header {
+	max-width: 44rem;
+	margin-inline: auto;
+}
+
+.pinbin-single--full .alignfull {
+	width: calc(100% + 2 * clamp(1.5rem, 1rem + 2.5vw, 3rem));
+	margin-inline-start: calc(-1 * clamp(1.5rem, 1rem + 2.5vw, 3rem));
+}
+
 .pinbin-panel {
 	margin-bottom: var(--pinbin-gutter);
 	padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);

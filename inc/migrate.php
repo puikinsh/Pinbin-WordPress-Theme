@@ -65,7 +65,10 @@ add_action( 'admin_init', 'pinbin_maybe_migrate_from_v1' );
  * Customizer, where those settings now live.
  */
 function pinbin_legacy_options_redirect() {
-	if ( isset( $_GET['page'] ) && 'pinbin-settings' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check, no state is changed.
+	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+
+	if ( 'pinbin-settings' === $page ) {
 		wp_safe_redirect( admin_url( 'customize.php' ) );
 		exit;
 	}

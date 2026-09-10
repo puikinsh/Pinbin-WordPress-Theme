@@ -1,13 +1,13 @@
 === Pinbin ===
 
 Contributors: colorlib
-Tags: blog, photography, portfolio, grid-layout, one-column, custom-logo, custom-menu, custom-background, featured-images, block-patterns, block-styles, translation-ready, threaded-comments, wide-blocks, editor-style, full-width-template, rtl-language-support
-Requires at least: 6.5
+Tags: blog, photography, portfolio, grid-layout, one-column, wide-blocks, block-patterns, block-styles, custom-background, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, rtl-language-support, sticky-post, theme-options, threaded-comments, translation-ready
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 2.0.0
 License: GNU General Public License v2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 An images-first grid theme for photographers, designers and anyone with a visual archive.
 
@@ -70,6 +70,17 @@ automatically, without a fallback penalty for the rest.
 = Do I need a featured image on every post? =
 
 No. Posts without one render as a text card, which mixes into the grid fine.
+
+= Is there a full-width page template? =
+
+Yes. When editing a page, choose "Full Width" under Template. It drops the
+reading-width cap so galleries and full-bleed blocks can use the whole viewport,
+while ordinary paragraphs keep a comfortable measure.
+
+= Why does the theme require WordPress 6.6? =
+
+The theme.json file uses version 3 of the schema, which WordPress 6.6
+introduced. On older versions the design tokens would not load correctly.
 
 == Copyright ==
 
@@ -137,6 +148,7 @@ Added
 * Block patterns, and three registered block styles.
 * Custom logo, HTML5 markup, wide and full alignment, responsive embeds.
 * A social menu location, a proper 404 template and an image attachment template.
+* A Full Width page template for galleries and full-bleed layouts.
 * Fluid type and spacing scales.
 * Right-to-left support via CSS logical properties, with no separate rtl.css.
 * Reduced-motion and print styles.

@@ -252,7 +252,7 @@ msgstr ""
 msgid "https://wordpress.org/"
 msgstr ""
 
-#: page.php:40 single.php:46
+#: page-full-width.php:43 page.php:40 single.php:46
 msgid "Pages:"
 msgstr ""
 
