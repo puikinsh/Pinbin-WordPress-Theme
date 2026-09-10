@@ -2,6 +2,40 @@
 
 All notable changes to the Pinbin WordPress theme.
 
+## 2.0.2
+
+### Fixed
+
+**Galleries rendered as a single stacked column of thumbnails.** Reported
+against the demo at colorlibhub.com/pinbin/.
+
+`add_theme_support( 'html5', array( 'gallery', ... ) )` tells WordPress to stop
+printing its own default gallery CSS and hands the classic `[gallery]`
+shortcode to the theme. 2.0 declared the support and never shipped the styles,
+so a 20-image gallery came out as twenty 150px thumbnails stacked one per row.
+
+- Classic galleries now use the same multi-column masonry as the post grid.
+  Grid was tried first and rejected: one long caption stretches its whole row
+  and leaves the other cells hanging above a gap.
+- `shortcode_atts_gallery` raises the default image size from the 150px
+  `thumbnail` to `medium_large` (or `medium` for five or more columns). A
+  shortcode that names its own size is untouched.
+- Block galleries get matching corners, hover and caption styling. Both markup
+  generations are covered: the current `figure.wp-block-image` and the legacy
+  `ul.blocks-gallery-grid` that older posts still carry.
+- Gallery links wrapping an image with an empty alt now get an `aria-label`
+  from the attachment title. Two paths were needed: `wp_get_attachment_link`
+  for classic galleries, and a `render_block` filter for the gallery block,
+  whose anchors live in post content and never pass through that filter.
+- Overlaid gallery captions no longer scroll. Core sets `overflow: auto` and
+  `max-height: 100%` on them, which creates a scrollable region no keyboard
+  user can reach. The override mirrors core's own `(0,3,1)` specificity --
+  a shorter selector loses regardless of load order.
+
+Verified with Jetpack both active and deactivated: a Jetpack tiled gallery
+shortcode (`type="rectangular"`) degrades to a normal gallery without the
+plugin, and that path now renders correctly.
+
 ## 2.0.1
 
 ### Fixed

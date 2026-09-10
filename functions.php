@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PINBIN_VERSION', '2.0.1' );
+define( 'PINBIN_VERSION', '2.0.2' );
 
 /**
  * Load theme modules.

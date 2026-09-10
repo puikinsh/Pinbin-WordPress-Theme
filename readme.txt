@@ -5,7 +5,7 @@ Tags: blog, photography, portfolio, grid-layout, one-column, wide-blocks, block-
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,30 @@ Sources for the images used:
 		https://pxhere.com/en/photo/1028432
 
 == Changelog ==
+
+= 2.0.2 =
+
+Fixes galleries, which rendered as a single stacked column of thumbnails.
+
+Declaring HTML5 gallery support tells WordPress to stop printing its own
+gallery CSS and hand the classic [gallery] shortcode to the theme. 2.0 did the
+first half and never shipped the styles, so every gallery came out as one
+column of 150px thumbnails, one per row.
+
+* Classic [gallery] shortcodes now lay out as a masonry of columns, matching
+  the front page, and honour the shortcode's own column count.
+* Galleries default to a larger image size, because 150px thumbnails are soft
+  once they are laid out at real size. A shortcode that names its own size is
+  left alone.
+* Block galleries get matching rounded corners, hover and caption styling, for
+  both the current markup and the legacy markup older posts still carry.
+* Gallery links whose image has no alt text now get an accessible name, so they
+  are no longer announced as unnamed links.
+* Overlaid gallery captions no longer scroll, which had created a scrollable
+  region that keyboard users could not reach.
+
+None of this needs Jetpack. A Jetpack tiled gallery shortcode degrades to a
+normal gallery when the plugin is absent, and that now looks right.
 
 = 2.0.1 =
 

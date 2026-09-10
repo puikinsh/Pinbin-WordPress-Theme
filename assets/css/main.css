@@ -1507,7 +1507,132 @@ textarea {
 }
 
 /* ==========================================================================
-   13. Print
+   13. Galleries
+   ==========================================================================
+   Declaring html5 gallery support stops WordPress printing its own default
+   gallery CSS and hands the classic [gallery] shortcode to the theme. Without
+   these rules a gallery renders as one stacked column of 150px thumbnails.
+
+   Multi-column rather than grid, for the same reason the post grid uses it: a
+   single long caption in a grid row stretches that whole row and leaves the
+   other cells sitting above a gap. Columns just flow on, and it matches the
+   masonry language of the front page.
+   -------------------------------------------------------------------------- */
+
+.gallery {
+	columns: 3;
+	column-gap: 0.75rem;
+	margin: 0 0 1.5em;
+}
+
+.gallery-columns-1 { columns: 1; }
+.gallery-columns-2 { columns: 2; }
+.gallery-columns-3 { columns: 3; }
+.gallery-columns-4 { columns: 4; }
+.gallery-columns-5 { columns: 5; }
+.gallery-columns-6 { columns: 6; }
+.gallery-columns-7 { columns: 7; }
+.gallery-columns-8 { columns: 8; }
+.gallery-columns-9 { columns: 9; }
+
+.gallery-item {
+	break-inside: avoid;
+	-webkit-column-break-inside: avoid;
+	page-break-inside: avoid;
+	margin: 0 0 0.75rem;
+}
+
+.gallery-icon {
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--pinbin-radius-sm);
+	background: var(--pinbin-surface-alt);
+}
+
+.gallery-icon a,
+.gallery-icon img {
+	display: block;
+	width: 100%;
+}
+
+.gallery-icon img {
+	height: auto;
+	transition: transform 600ms var(--pinbin-ease);
+}
+
+.gallery-item:hover .gallery-icon img,
+.gallery-item:focus-within .gallery-icon img {
+	transform: scale(1.04);
+}
+
+/* Dense galleries drop columns before the thumbnails become unreadable. */
+@media (max-width: 47.99em) {
+	.gallery-columns-4,
+	.gallery-columns-5,
+	.gallery-columns-6,
+	.gallery-columns-7,
+	.gallery-columns-8,
+	.gallery-columns-9 {
+		columns: 3;
+	}
+}
+
+@media (max-width: 29.99em) {
+	.gallery-columns-2,
+	.gallery-columns-3,
+	.gallery-columns-4,
+	.gallery-columns-5,
+	.gallery-columns-6,
+	.gallery-columns-7,
+	.gallery-columns-8,
+	.gallery-columns-9 {
+		columns: 2;
+	}
+}
+
+/* Block gallery: core owns the layout, the theme matches the finish.
+   Two markup generations are still in the wild -- the current
+   figure.wp-block-image, and the legacy ul.blocks-gallery-grid that older
+   posts keep -- so both are covered. */
+.wp-block-gallery figure.wp-block-image img,
+.wp-block-gallery .blocks-gallery-item img {
+	border-radius: var(--pinbin-radius-sm);
+	transition: transform 600ms var(--pinbin-ease);
+}
+
+.wp-block-gallery figure.wp-block-image:hover img,
+.wp-block-gallery .blocks-gallery-item:hover img {
+	transform: scale(1.03);
+}
+
+.wp-block-gallery .blocks-gallery-item figcaption,
+.wp-block-gallery figure.wp-block-image figcaption {
+	color: var(--pinbin-muted);
+	font-size: var(--pinbin-text-xs);
+}
+
+/* Core caps the height of an overlaid gallery caption and lets it scroll,
+   which creates a scrollable region no keyboard user can reach. Let it size to
+   its content instead -- it sits on a gradient, so it stays readable.
+   These selectors deliberately mirror core's own specificity: core's rules are
+   (0,3,1), so a shorter selector loses no matter how late it loads. */
+.wp-block-gallery:not(.has-nested-images) .blocks-gallery-item figcaption,
+.blocks-gallery-grid:not(.has-nested-images) .blocks-gallery-item figcaption,
+.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+	max-height: none;
+	overflow: visible;
+}
+
+/* The registered "Pinbin grid" block style crops to a uniform square. */
+.wp-block-gallery.is-style-pinbin-grid figure.wp-block-image img,
+.wp-block-gallery.is-style-pinbin-grid .blocks-gallery-item img {
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+/* ==========================================================================
+   14. Print
    ========================================================================== */
 
 @media print {

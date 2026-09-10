@@ -161,6 +161,136 @@ function pinbin_excerpt_length( $length ) {
 add_filter( 'excerpt_length', 'pinbin_excerpt_length' );
 
 /**
+ * Give classic [gallery] shortcodes a usable default image size.
+ *
+ * Core defaults to the 150px "thumbnail", which is soft once the theme lays
+ * galleries out as a real grid. Only the default is changed: a shortcode that
+ * names its own size is left alone.
+ *
+ * @param array $out   Parsed shortcode attributes.
+ * @param array $pairs Supported attributes and their defaults.
+ * @param array $atts  Attributes as written by the author.
+ * @return array
+ */
+function pinbin_gallery_default_size( $out, $pairs, $atts ) {
+	if ( ! empty( $atts['size'] ) ) {
+		return $out;
+	}
+
+	$columns = isset( $out['columns'] ) ? (int) $out['columns'] : 3;
+
+	// Dense galleries have small cells, so they do not need the larger file.
+	$out['size'] = $columns >= 5 ? 'medium' : 'medium_large';
+
+	return $out;
+}
+add_filter( 'shortcode_atts_gallery', 'pinbin_gallery_default_size', 10, 3 );
+
+/**
+ * Give gallery links an accessible name when the image has no alt text.
+ *
+ * Core wraps each gallery thumbnail in a link containing nothing but the image.
+ * If that image has an empty alt -- which is common, and correct for a
+ * decorative image -- the link ends up with no accessible name at all.
+ *
+ * @param string $html Anchor markup produced by core.
+ * @param int    $id   Attachment ID.
+ * @return string
+ */
+function pinbin_attachment_link_accessible_name( $html, $id ) {
+	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) || false === strpos( $html, '<a ' ) ) {
+		return $html;
+	}
+
+	// An image that already carries alt text names the link for us.
+	$img = new WP_HTML_Tag_Processor( $html );
+	if ( $img->next_tag( 'img' ) && '' !== trim( (string) $img->get_attribute( 'alt' ) ) ) {
+		return $html;
+	}
+
+	$label = trim( (string) get_the_title( $id ) );
+	if ( '' === $label ) {
+		$label = __( 'View image', 'pinbin' );
+	}
+
+	$link = new WP_HTML_Tag_Processor( $html );
+	if ( $link->next_tag( 'a' ) && null === $link->get_attribute( 'aria-label' ) ) {
+		$link->set_attribute( 'aria-label', $label );
+		return $link->get_updated_html();
+	}
+
+	return $html;
+}
+add_filter( 'wp_get_attachment_link', 'pinbin_attachment_link_accessible_name', 10, 2 );
+
+/**
+ * Name the links inside a gallery block.
+ *
+ * The gallery block stores its own anchors in post content, so the
+ * wp_get_attachment_link filter above never sees them. An anchor wrapping an
+ * image with an empty alt has no accessible name at all.
+ *
+ * @param string $content Rendered block HTML.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function pinbin_gallery_block_link_names( $content, $block ) {
+	if ( 'core/gallery' !== ( $block['blockName'] ?? '' ) ) {
+		return $content;
+	}
+	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) || false === strpos( $content, '<a ' ) ) {
+		return $content;
+	}
+
+	$tags     = new WP_HTML_Tag_Processor( $content );
+	$bookmark = null;
+	$changed  = false;
+
+	while ( $tags->next_tag() ) {
+		$tag = $tags->get_tag();
+
+		if ( 'A' === $tag ) {
+			// Remember this anchor in case the next tag is its image.
+			$bookmark = null === $tags->get_attribute( 'aria-label' ) ? 'pinbin_a' : null;
+			if ( $bookmark ) {
+				$tags->set_bookmark( $bookmark );
+			}
+			continue;
+		}
+
+		if ( 'IMG' !== $tag || null === $bookmark ) {
+			$bookmark = null;
+			continue;
+		}
+
+		$alt = trim( (string) $tags->get_attribute( 'alt' ) );
+		if ( '' !== $alt ) {
+			$bookmark = null;
+			continue;
+		}
+
+		// Recover the attachment from the wp-image-<id> class core writes.
+		$label   = '';
+		$classes = (string) $tags->get_attribute( 'class' );
+		if ( preg_match( '/wp-image-(\d+)/', $classes, $m ) ) {
+			$label = trim( (string) get_the_title( (int) $m[1] ) );
+		}
+		if ( '' === $label ) {
+			$label = __( 'View image', 'pinbin' );
+		}
+
+		$tags->seek( $bookmark );
+		$tags->set_attribute( 'aria-label', $label );
+		$tags->release_bookmark( $bookmark );
+		$bookmark = null;
+		$changed  = true;
+	}
+
+	return $changed ? $tags->get_updated_html() : $content;
+}
+add_filter( 'render_block', 'pinbin_gallery_block_link_names', 10, 2 );
+
+/**
  * Let the browser size grid thumbnails correctly across the responsive columns.
  *
  * @param string $sizes Existing sizes attribute.
