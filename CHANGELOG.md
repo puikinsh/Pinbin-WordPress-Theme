@@ -2,6 +2,41 @@
 
 All notable changes to the Pinbin WordPress theme.
 
+## 2.0.1
+
+### Fixed
+
+**The site header collapsed at tablet and small-laptop widths.** Found while
+deploying 2.0.0 to the demo site at colorlibhub.com/pinbin/.
+
+The mobile menu handed over to its horizontal layout at 768px, but a typical
+menu does not fit until around 992px. In that gap the navigation and the
+branding fought for the same row: the site title wrapped onto four lines, the
+tagline onto five, and the sticky header grew to **131px** and stayed there.
+
+Measured on the demo, header height across widths, before and after:
+
+| Width | Before | After |
+|------:|-------:|------:|
+| 375px | 67px | 58px |
+| 768px | **131px** | 58px |
+| 900px | **131px** | 58px |
+| 1024px | **131px** | 110px |
+| 1440px | 65px | 65px |
+
+- The menu keeps its toggle up to 992px (`61.99em`) instead of 768px, in both
+  the stylesheet and `navigation.js`.
+- `.site-title` and `.site-description` stay on one line and truncate with an
+  ellipsis rather than wrapping into a narrow column.
+- The tagline is hidden below 1200px, so the site name keeps the available room
+  instead of the two competing.
+- The menu wraps to a second row when it has too many items, rather than
+  squeezing the branding.
+
+Above 1024px with a very long menu the header can still take two rows, which is
+inherent to fitting eight items and a long site name on one line. It is now
+tidy rather than broken.
+
 ## 2.0.0
 
 A ground-up rebuild. The masonry grid, the category ribbon and the arrow

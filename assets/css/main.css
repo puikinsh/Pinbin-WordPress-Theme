@@ -460,9 +460,12 @@ textarea {
 
 .site-branding {
 	display: flex;
-	align-items: center;
+	align-items: baseline;
 	gap: 0.75rem;
+	/* Allow the branding to shrink so the title truncates instead of wrapping
+	   into a narrow column when the menu is competing for room. */
 	min-width: 0;
+	flex: 0 1 auto;
 }
 
 .custom-logo-link {
@@ -482,9 +485,13 @@ textarea {
 
 .site-title {
 	margin: 0;
+	min-width: 0;
 	font-size: 1.125rem;
 	font-weight: 600;
 	letter-spacing: -0.02em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 .site-title a {
@@ -494,12 +501,30 @@ textarea {
 
 .site-description {
 	margin: 0;
+	min-width: 0;
 	color: var(--pinbin-muted);
 	font-size: var(--pinbin-text-xs);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* The tagline is decorative next to the menu. Drop it well before the menu
+   starts competing, so the site name keeps its space rather than truncating. */
+@media (max-width: 74.99em) {
+	.site-description {
+		display: none;
+	}
+}
+
+.main-navigation {
+	min-width: 0;
 }
 
 .main-navigation ul {
 	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
 	align-items: center;
 	gap: 0.25rem;
 	margin: 0;
@@ -623,7 +648,7 @@ textarea {
 }
 
 /* Mobile navigation panel — replaces 1.x's <select> dropdown */
-@media (max-width: 47.99em) {
+@media (max-width: 61.99em) {
 	.nav-toggle {
 		display: block;
 	}

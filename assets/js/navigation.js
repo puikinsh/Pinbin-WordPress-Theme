@@ -47,7 +47,7 @@
 		} );
 
 		// Reset state when the layout returns to desktop width.
-		var desktop = window.matchMedia( '(min-width: 48em)' );
+		var desktop = window.matchMedia( '(min-width: 62em)' );
 		var onChange = function ( event ) {
 			if ( event.matches ) {
 				setOpen( false );

@@ -5,7 +5,7 @@ Tags: blog, photography, portfolio, grid-layout, one-column, wide-blocks, block-
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,25 @@ Sources for the images used:
 		https://pxhere.com/en/photo/1028432
 
 == Changelog ==
+
+= 2.0.1 =
+
+Fixes the site header collapsing on tablet and small-laptop widths.
+
+Between roughly 768px and 1024px the menu switched to its horizontal layout
+before there was room for it, which squeezed the branding until the site title
+wrapped onto four lines and the tagline onto five. The header grew to 131px and
+stayed there, stuck to the top of the screen.
+
+* The menu now keeps its toggle up to 992px instead of 768px, which is where a
+  typical menu actually starts to fit.
+* The site title and tagline stay on one line and truncate if space runs out,
+  rather than wrapping into a narrow column.
+* The tagline is hidden below 1200px so the site name keeps its space.
+* A menu with many items now wraps to a tidy second row instead of forcing the
+  branding to shrink.
+
+On the same page the header goes from 131px to 58px at tablet widths.
 
 = 2.0.0 =
 
