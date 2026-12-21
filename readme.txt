@@ -5,7 +5,7 @@ Tags: blog, photography, portfolio, grid-layout, one-column, wide-blocks, block-
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,9 @@ Sources for the images used:
 		https://pxhere.com/en/photo/1028432
 
 == Changelog ==
+
+= 2.1.1 =
+* Add Appearance → Share your site. Administrators can use a private code on the Colorlib form to submit, check or withdraw their site. WordPress sends nothing automatically.
 
 = 2.1.0 =
 

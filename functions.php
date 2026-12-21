@@ -32,3 +32,5 @@ foreach ( $pinbin_modules as $pinbin_module ) {
 	require_once get_template_directory() . '/inc/' . $pinbin_module . '.php';
 }
 unset( $pinbin_modules, $pinbin_module );
+
+require get_parent_theme_file_path( 'inc/showcase.php' );
