@@ -3,9 +3,9 @@
 Contributors: colorlib
 Tags: blog, photography, portfolio, grid-layout, one-column, wide-blocks, block-patterns, block-styles, custom-background, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, rtl-language-support, sticky-post, theme-options, threaded-comments, translation-ready
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,8 +133,8 @@ Sources for the images used:
 
 == Changelog ==
 
-= 2.1.1 =
-* Add Appearance → Share your site. Administrators can use a private code on the Colorlib form to submit, check or withdraw their site. WordPress sends nothing automatically.
+= 2.1.2 =
+* Reuse post classes on each card and safely ignore invalid legacy logo values.
 
 = 2.1.0 =
 

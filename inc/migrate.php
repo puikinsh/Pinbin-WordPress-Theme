@@ -35,7 +35,7 @@ function pinbin_maybe_migrate_from_v1() {
 	$legacy = get_option( 'theme_pinbin_options' );
 
 	// Nothing to migrate: mark done and move on.
-	if ( ! is_array( $legacy ) || empty( $legacy['logo'] ) ) {
+	if ( ! is_array( $legacy ) || empty( $legacy['logo'] ) || ! is_string( $legacy['logo'] ) ) {
 		update_option( 'pinbin_migrated_to_v2', time(), true );
 		return;
 	}

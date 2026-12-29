@@ -9,8 +9,11 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+// Use the same filtered classes for the article and the audible sticky label.
+$pinbin_card_classes = get_post_class( 'pinbin-card' );
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'pinbin-card' ); ?>>
+<article id="post-<?php the_ID(); ?>" class="<?php echo esc_attr( implode( ' ', $pinbin_card_classes ) ); ?>">
 
 	<?php if ( has_post_thumbnail() ) : ?>
 		<div class="pinbin-card__media">
@@ -40,7 +43,7 @@ defined( 'ABSPATH' ) || exit;
 			<a href="<?php the_permalink(); ?>" rel="bookmark">
 				<?php
 				// The accent ring marks a sticky post visually; say it for screen readers too.
-				if ( in_array( 'sticky', get_post_class(), true ) ) :
+				if ( in_array( 'sticky', $pinbin_card_classes, true ) ) :
 					?>
 					<span class="screen-reader-text"><?php echo esc_html_x( 'Featured:', 'prefix to a sticky post title', 'pinbin' ); ?></span>
 				<?php endif; ?>
